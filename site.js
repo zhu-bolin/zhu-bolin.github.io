@@ -5,18 +5,18 @@ const look = { ground: '#1742c9', ink: '#ffffff', hot: '#ffd21a', font: 'Schibst
 
 /* Home: the map at rest, and a project's own picture while its row is pointed at */
 const REST = 6, CAPS = [
-  'The same 339 sentences at real speed. Crosses are wrong answers: 15 for mine, 30 for the LLM.',
-  'How many of 100 fraud cases each method covers. The target is 95.',
-  'Three ways to count late orders in the same data. Yellow is what each extra rule adds.',
-  '100 orders, matched to the real averages. The 7 in yellow came late.',
-  'The 50 simulated rooms, to scale. Each line is a label: the direction and distance to a talker.',
-  'Three live games, made by two of us.',
+  'Two AI models rate 339 news sentences as positive, negative or neutral, at real speed. Crosses are wrong answers.',
+  'How often the model\'s answer included the truth in 100 fraud cases. The guarantee is 95%.',
+  'Three reports count late orders in the same data and get three answers. Yellow is what each extra rule adds.',
+  'Each bar is one order. These 100 are a sample chosen to match the real averages.',
+  'Floor plans of 50 simulated rooms. Each line is an answer a model learns: where the talker is.',
+  'Three live Roblox games, made by a team of two.',
   $('cap').textContent];
 let on = REST, home = null, back = 0, games = null;
-const art = () => games || (games = ['car', 'apple', 'pirate'].map((n) => { const i = new Image(); i.src = 'game-' + n + '.jpg?v=7'; return i; }));
+const art = () => games || (games = ['car', 'apple', 'pirate'].map((n) => { const i = new Image(); i.src = 'game-' + n + '.jpg?v=8'; return i; }));
 const show = (k) => { on = k; rows.forEach((a, i) => a.classList.toggle('on', i === k)); $('cap').textContent = CAPS[k]; if (k === 5) art(); if (home) home.show(k); };
 const wide = matchMedia('(min-width:901px)');
-const box = (W, H, k) => !wide.matches ? { x: 20, y: 4, w: W - 40, h: H - 8 } : k === 6 ? { x: W * 0.36, y: -H * 0.035, w: W * 0.62, h: H * 0.985 } : { x: Math.max(570, W * (W < 1600 ? 0.44 : 0.4)), y: 44, w: W - Math.max(570, W * (W < 1600 ? 0.44 : 0.4)) - Math.min(52, W * 0.034), h: H - 140 };
+const box = (W, H, k) => !wide.matches ? { x: 20, y: 4, w: W - 40, h: H - 8 } : k === 6 ? { x: Math.max(560, W * 0.38), y: 26, w: W - Math.max(560, W * 0.38) - 20, h: H - (W < 1360 ? 116 : 96) } : { x: Math.max(570, W * (W < 1600 ? 0.44 : 0.4)), y: 44, w: W - Math.max(570, W * (W < 1600 ? 0.44 : 0.4)) - Math.min(52, W * 0.034), h: H - 140 };
 if (matchMedia('(hover: hover)').matches) {
   rows.forEach((a, i) => a.addEventListener('pointerenter', () => { clearTimeout(back); show(i); }));
   $('work').addEventListener('pointerleave', () => { back = setTimeout(show, 900, REST); });
@@ -24,7 +24,7 @@ if (matchMedia('(hover: hover)').matches) {
 rows.forEach((a, i) => a.addEventListener('focus', () => { if (a.matches(':focus-visible')) { clearTimeout(back); show(i); } }));
 show(REST);
 
-/* The opening: the name fills a yellow screen, the yellow closes into São Paulo, and the deliveries start from there */
+/* The opening: the name fills a yellow screen, the yellow closes into São Paulo, and the deliveries fly out from there */
 const root = document.documentElement, veil = $('veil'), big = $('big'), EASE = 'cubic-bezier(.7,0,.25,1)', OUT = 'cubic-bezier(.2,.8,.2,1)';
 const ring = (x, y, r) => `circle(${r}px at ${x}px ${y}px)`, reach = (x, y) => Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 4;
 const hub = () => { const [x, y] = home.at(-46.63, -23.55), r = $('pic').getBoundingClientRect(); return [r.left + x, r.top + y]; };
@@ -37,9 +37,9 @@ function open() {
   for (const el of [big, h1]) go(el, { transform: [far, 'none'] }, { duration: close + 60, delay: hold, easing: EASE });
   h1.style.transformOrigin = '0 0';
   go(veil, { clipPath: [ring(x, y, reach(x, y)), ring(x, y, 0)] }, { duration: close, delay: hold, easing: EASE });
-  const parts = [document.querySelector('.col>p'), ...rows, document.querySelector('.hero>.links'), $('cap')];
+  const parts = [document.querySelector('.col>p'), $('list'), ...rows, document.querySelector('.hero>.links'), $('cap')];
   parts.forEach((el, i) => go(el, { clipPath: ['inset(0 100% 0 0)', 'inset(0 0 0 0)'] }, { duration: 300, delay: hold + close * 0.88 + i * 32, easing: 'cubic-bezier(.3,.7,.2,1)' }));
-  let done = false; const begin = setTimeout(() => { home.burst = true; home.slow = 3; home.show(on); }, hold + close * 0.86);
+  let done = false; const begin = setTimeout(() => { home.slow = 2.6; home.show(on); }, hold + close * 0.86);
   const end = () => { if (done) return; done = true; clearTimeout(begin); all.forEach((a) => a.cancel()); h1.style.transformOrigin = ''; big.style.opacity = ''; root.classList.remove('opening'); if (home.k < 0) home.show(on); for (const e of ['pointerdown', 'keydown', 'wheel', 'touchmove']) removeEventListener(e, end); };
   for (const e of ['pointerdown', 'keydown', 'wheel', 'touchmove']) addEventListener(e, end, { passive: true });
   Promise.all(all.map((a) => a.finished)).then(end, () => {});

@@ -10,17 +10,17 @@
 <meta property="og:title" content="Bolin Zhu">
 <meta property="og:description" content="Data science and machine learning. Projects, experience and resume.">
 <meta property="og:url" content="https://zhu-bolin.github.io/">
-<meta property="og:image" content="https://zhu-bolin.github.io/preview.png?v=4">
+<meta property="og:image" content="https://zhu-bolin.github.io/preview.png?v=5">
 <link rel="canonical" href="https://zhu-bolin.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Bolin Zhu","email":"mailto:bolinzhu701@gmail.com","jobTitle":"Data science and machine learning","alumniOf":["Illinois Institute of Technology"],"sameAs":["https://github.com/zhu-bolin","https://www.linkedin.com/in/bolin-zhu"]}</script>
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
 <link rel="preload" href="schibsted.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=7">
+<link rel="stylesheet" href="site.css?v=8">
 <script>if(location.hash.length<2&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("opening");setTimeout(()=>document.documentElement.classList.remove("opening"),5000)}</script>
-<script src="data.js?v=7" defer></script>
-<script src="pics.js?v=7" defer></script>
-<script src="site.js?v=7" defer></script>
+<script src="data.js?v=8" defer></script>
+<script src="pics.js?v=8" defer></script>
+<script src="site.js?v=8" defer></script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
@@ -30,16 +30,17 @@
 <section class="hero">
   <h1>Bolin Zhu</h1>
   <canvas id="pic" aria-hidden="true"></canvas>
-  <p class="cap" id="cap">95,989 deliveries in Brazil, seller to customer. Yellower where more came late. Data: Olist.</p>
+  <p class="cap" id="cap">Delivery Pipeline: where 95,989 online orders in Brazil arrived. Yellower means more came late. Data: Olist.</p>
   <div class="col">
-    <p>I build data pipelines and test whether models get things right. I've fine-tuned a small model that beat a 3B LLM and <span class="nb">co-developed</span> three games with more than 440,000 visits. I'm starting my master's in computer science at UIUC, focused on AI.</p>
-    <nav class="rows" id="work" aria-label="Projects">
-      <a href="#llm-evaluation"><b>Financial LLM Evaluation</b><span>Beat a 3B LLM, 60× faster</span></a>
-      <a href="#fraud-uncertainty"><b>Fraud Uncertainty</b><span>Fraud coverage, 14% to 95%</span></a>
-      <a href="#kpi-catalog"><b>KPI Catalog</b><span>17 report conflicts found</span></a>
-      <a href="#delivery-pipeline"><b>Delivery Pipeline</b><span>96,427 orders analyzed</span></a>
-      <a href="#audio-pipeline"><b>Audio Pipeline</b><span>200 labeled clips, 50 rooms</span></a>
-      <a href="#roblox-games"><b>Roblox Games</b><span>440K+ visits</span></a>
+    <p>I build data pipelines and test whether models get things right. I fine-tuned a small AI model that beat one 27 times its size and <span class="nb">co-developed</span> three games with more than 440,000 visits. I'm starting my master's in computer science at UIUC, focused on AI.</p>
+    <h2 id="list">Projects</h2>
+    <nav class="rows" id="work" aria-labelledby="list">
+      <a href="#llm-evaluation"><b>Financial LLM Evaluation</b><span>Beat a bigger model, 60× faster</span></a>
+      <a href="#fraud-uncertainty"><b>Fraud Uncertainty</b><span>Fixed a 95% guarantee for fraud</span></a>
+      <a href="#kpi-catalog"><b>KPI Catalog</b><span>Found 17 conflicts in reports</span></a>
+      <a href="#delivery-pipeline"><b>Delivery Pipeline</b><span>Found where late orders lose time</span></a>
+      <a href="#audio-pipeline"><b>Audio Pipeline</b><span>200 clips from 50 virtual rooms</span></a>
+      <a href="#roblox-games"><b>Roblox Games</b><span>3 live games, 440K+ visits</span></a>
     </nav>
   </div>
   <nav class="links" aria-label="Links"><a class="wide" href="#experience">Experience</a><a href="Bolin-Zhu-Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="https://github.com/zhu-bolin" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/bolin-zhu" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:bolinzhu701@gmail.com">Email</a></nav>
@@ -80,57 +81,58 @@
 
 <article id="p-llm-evaluation" hidden>
   <h1 tabindex="-1">Financial LLM Evaluation</h1>
-  <p class="lede">For reading financial news, a small model I fine-tuned beat a 3B open-source LLM and answered about 60 times faster.</p>
-  <figure><canvas class="pic" data-k="0" role="img" aria-label="At real speed, the fine-tuned model reads all 339 test sentences in about 3 seconds. The 3B LLM needs about 3 minutes."></canvas><figcaption>The same 339 test sentences, at the speed each model really ran. Crossed squares are wrong answers: 15 for my model, 30 for the LLM. The LLM is Qwen 3B with its best prompt, and it needs about three minutes.</figcaption></figure>
+  <p class="lede">I fine-tuned a small AI model to tell whether financial news is positive, negative or neutral. It beat an open-source large language model (LLM) 27 times its size and answered about 60 times faster.</p>
+  <figure><canvas class="pic" data-k="0" role="img" aria-label="At real speed, the fine-tuned model reads all 339 test sentences in about 3 seconds. The 3B LLM needs about 3 minutes."></canvas><figcaption>Each square is a news sentence, filled in at the speed each model really ran. Crosses are wrong answers: 15 for mine, 30 for the bigger model. That one is an LLM called Qwen 3B with its best prompt, and it needs about three minutes to finish.</figcaption></figure>
   <div class="more">
-    <figure><svg id="scatter" role="img" aria-label="FinBERT 95.6% at 9 milliseconds. DistilBERT 94.8% at 6 milliseconds. Qwen 3B 79.4% at 284 milliseconds, rising to 91.2% at 560 milliseconds with an optimized prompt. gpt-5.4-mini 97.6% at 700 milliseconds over its API."></svg><figcaption>Accuracy and time per sentence. My two fine-tuned models are in yellow.</figcaption></figure>
-    <div class="notes"><p>I fine-tuned FinBERT and DistilBERT in PyTorch, with three seeds each.</p><p>To give the LLM a fair chance, I optimized its prompt with DSPy and GEPA. That closed three quarters of the gap.</p><p>Asking for JSON up front removed every retry and cut its wait by more than half.</p><p><a class="code" href="https://github.com/zhu-bolin/financial-llm-eval" target="_blank" rel="noopener">Code on GitHub</a></p></div>
+    <figure><svg id="scatter" role="img" aria-label="FinBERT 95.6% at 9 milliseconds. DistilBERT 94.8% at 6 milliseconds. Qwen 3B 79.4% at 284 milliseconds, rising to 91.2% at 560 milliseconds with an optimized prompt. gpt-5.4-mini 97.6% at 700 milliseconds over its API."></svg><figcaption>Accuracy against time per sentence. Higher is more accurate, and further left is faster. My two models are in yellow. The arrow shows the LLM before and after I improved its prompt.</figcaption></figure>
+    <div class="notes"><p>I fine-tuned FinBERT and DistilBERT in PyTorch, with three training runs each.</p><p>To give the LLM a fair chance, I optimized its prompt with DSPy and GEPA. That closed three quarters of the gap to my model.</p><p>Asking it for JSON up front removed every retry and more than halved its wait. My model is still about 28 times faster.</p>
+      <p>OpenAI's gpt-5.4-mini scored highest, at 97.6%, through a paid API.</p><p><a class="code" href="https://github.com/zhu-bolin/financial-llm-eval" target="_blank" rel="noopener">Code on GitHub</a></p></div>
   </div>
 </article>
 
 <article id="p-fraud-uncertainty" hidden>
   <h1 tabindex="-1">Fraud Uncertainty</h1>
-  <p class="lede">Conformal prediction promises that the true answer is covered 95% of the time. For fraud cases, the standard method covered 14%. Calibrating each class on its own brought that to 95%.</p>
-  <figure><canvas class="pic square" data-k="1" role="img" aria-label="Of 100 fraud cases, the standard method covers 14 and calibrating by class covers 95."></canvas><figcaption>How many of every 100 fraud cases each method covers. The target is 95.</figcaption></figure>
+  <p class="lede">Conformal prediction is a way to guarantee that a model's answer includes the truth, here 95% of the time. For fraud cases, the standard method did that only 14% of the time. Calibrating fraud separately brought it back to 95%.</p>
+  <figure><canvas class="pic square" data-k="1" role="img" aria-label="Of 100 fraud cases, the standard method's answer includes the truth for 14. With fraud calibrated separately, it does for 95."></canvas><figcaption>Each square is 1 of 100 fraud cases. It is filled in if the model's answer included the truth.</figcaption></figure>
   <div class="more one">
-    <div class="notes"><p>I tested on 1.85 million simulated card transactions, about 0.5% of them fraud. Across all transactions both methods reach 95%, which is how the problem stays hidden.</p><p>I wrote the method from scratch and matched the MAPIE library on more than 99.99% of predictions.</p><p>With a 99% target, about 4% of transactions go to a person for review.</p><p><a class="code" href="https://github.com/zhu-bolin/conformal-fraud-detection" target="_blank" rel="noopener">Code on GitHub</a></p></div>
+    <div class="notes"><p>The data is 1.85 million simulated card transactions, about 0.5% of them fraud. Across all transactions both methods reach 95%, so the problem stays hidden unless you look at fraud alone.</p><p>I wrote the method from scratch and checked it against MAPIE, an open-source library. They agreed on more than 99.99% of predictions.</p><p>An answer can be legitimate, fraud, or both when the model is unsure. Those go to a person for review: about 4% of transactions at a 99% guarantee, the practical setting here.</p><p><a class="code" href="https://github.com/zhu-bolin/conformal-fraud-detection" target="_blank" rel="noopener">Code on GitHub</a></p></div>
   </div>
 </article>
 
 <article id="p-kpi-catalog" hidden>
   <h1 tabindex="-1">KPI Catalog</h1>
-  <p class="lede">Reports often disagree because each one calculates the same KPI its own way. I traced 21 KPIs to the code behind them and measured 17 conflicts.</p>
-  <figure><canvas class="pic big" data-k="2" role="img" aria-label="The same orders give 6,491 late when counting arrivals after the promised date, 7,826 when deliveries on the promised day also count, and 9,563 when overdue orders not delivered yet count too."></canvas><figcaption>The same orders, counted as late by three different reports. Yellow is what each extra rule adds. The second and third reports are simulated.</figcaption></figure>
+  <p class="lede">A KPI is a number a business tracks, like late orders. Reports often disagree because each one calculates it differently. I traced 21 KPIs to the code behind them and measured 17 conflicts.</p>
+  <figure><canvas class="pic big" data-k="2" role="img" aria-label="The same orders give 6,491 late when counting arrivals after the promised date, 7,826 when deliveries on the promised day also count, and 9,563 when overdue orders not delivered yet count too."></canvas><figcaption>Three reports count late orders in the same data and get three answers. Yellow is what each extra rule adds. Reports 2 and 3 are simulated.</figcaption></figure>
   <div class="more">
     <figure><div class="pairs">
       <div><b>Cancellation rate</b><i style="--w:50.8%"></i><em>0.63%</em><i class="hot" style="--w:100%"></i><em>1.24%</em></div>
       <div><b>Late delivery rate</b><i style="--w:69.1%"></i><em>6.73%</em><i class="hot" style="--w:100%"></i><em>9.74%</em></div>
       <div><b>Freight as a share of sales</b><i style="--w:85.6%"></i><em>14.21%</em><i class="hot" style="--w:100%"></i><em>16.61%</em></div>
     </div><figcaption>Three more KPIs where two reports disagree. The orders are public Olist data, and the competing team reports are simulated.</figcaption></figure>
-    <div class="notes"><p>I extracted the definitions with Claude Code, then verified all 21 with 92 checks.</p><p>A read-only MCP server answers questions about the catalog and cites the exact source lines.</p><p>On held-out questions it scored 36 of 39 and refused all 9 it should not answer.</p><p><a class="code" href="https://github.com/zhu-bolin/kpi-catalog" target="_blank" rel="noopener">Code on GitHub</a></p></div>
+    <div class="notes"><p>I extracted the definitions with Claude Code, then verified all 21 with 92 checks.</p><p>An AI assistant can ask the catalog questions through an MCP server I built, with answers that cite the exact lines of code.</p><p>I tested it on 16 new questions, three times each. It got 36 of 39 answers right and refused all 9 it should not answer.</p><p><a class="code" href="https://github.com/zhu-bolin/kpi-catalog" target="_blank" rel="noopener">Code on GitHub</a></p></div>
   </div>
 </article>
 
 <article id="p-delivery-pipeline" hidden>
   <h1 tabindex="-1">Delivery Pipeline</h1>
-  <p class="lede">Of 96,427 real deliveries, 93.3% arrived on time. The late ones lost most of their time with the carrier.</p>
-  <figure><canvas class="pic big" data-k="3" role="img" aria-label="100 orders as bars of days. Late orders spend far longer with the carrier than the others do."></canvas><figcaption>100 orders, chosen to match the real averages. Each bar is the days with the seller, then with the carrier. About 7 in 100 came late, as in the full data.</figcaption></figure>
-  <figure><canvas class="pic tall" data-k="6" role="img" aria-label="A map of Brazil formed by 95,989 lines, one for each delivery, most of them starting around São Paulo."></canvas><figcaption>One line for each of the 95,989 orders with a location, from seller to customer. The line is yellower where more orders came late, from about 3% in Amazonas to over 21% in Alagoas.</figcaption></figure>
+  <p class="lede">I loaded 96,427 real online orders from Brazil into a database to see why some arrive late. 93.3% came on time. The late ones lost most of their time with the carrier.</p>
+  <figure><canvas class="pic big" data-k="3" role="img" aria-label="100 orders as bars of days. Late orders spend far longer with the carrier than the others do."></canvas><figcaption>Each bar is one order: its days with the seller, then its days with the carrier. These 100 are a sample chosen to match the real averages, and 7 came late.</figcaption></figure>
+  <figure><canvas class="pic tall" data-k="6" role="img" aria-label="A map of Brazil with a dot in each place that received orders. 4.5% came late in São Paulo, 12.1% in Rio de Janeiro, 17.3% in Maranhão and 21.5% in Alagoas."></canvas><figcaption>Where the orders arrived in Brazil. Bigger dots mean more orders, and yellower dots mean more came late in that state. 95,989 of the orders have a location.</figcaption></figure>
   <div class="more">
     <figure><div class="legs">
       <div><b>On time</b><p><i style="--w:8.26%">2.7</i><i class="ink" style="--w:24.46%">8.0</i></p></div>
       <div><b>Late</b><p><i style="--w:17.13%">5.6</i><i class="hot" style="--w:82.87%">27.1 days</i></p></div>
     </div><figcaption>Average days with the seller, then with the carrier, across all orders.</figcaption></figure>
-    <div class="notes"><p>Ten data quality rules log every fix, so 51 orders were dropped instead of 1,911.</p><p>The pipeline loads a SQL Server star schema with reporting views and Power BI measures.</p><p>I backtested a late-order model on three time windows, each trained only on earlier data.</p><p><a class="code" href="https://github.com/zhu-bolin/delivery-performance-pipeline" target="_blank" rel="noopener">Code on GitHub</a></p><p class="src">Data: <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce" target="_blank" rel="noopener">Brazilian E-Commerce Public Dataset by Olist</a>, 2016 to 2018, CC BY-NC-SA 4.0.</p></div>
+    <div class="notes"><p>Ten rules catch bad data and log every fix. Only 51 orders had to be dropped, instead of 1,911.</p><p>The data goes into a SQL Server star schema, with reporting views and Power BI measures on top.</p><p>I also built a model that flags likely late orders at checkout, and tested it on three periods using only earlier data to train.</p><p><a class="code" href="https://github.com/zhu-bolin/delivery-performance-pipeline" target="_blank" rel="noopener">Code on GitHub</a></p><p class="src">Data: <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce" target="_blank" rel="noopener">Brazilian E-Commerce Public Dataset by Olist</a>, 2016 to 2018, CC BY-NC-SA 4.0.</p></div>
   </div>
 </article>
 
 <article id="p-audio-pipeline" hidden>
   <h1 tabindex="-1">Audio Pipeline</h1>
-  <p class="lede">Turns ordinary recordings into labeled training data by simulating rooms, talkers and microphones.</p>
-  <figure><canvas class="pic" data-k="4" role="img" aria-label="Floor plans of the 50 simulated rooms, each with a microphone and four talker positions."></canvas><figcaption>The 50 simulated rooms, to scale. Each line runs from the microphones to a talker. Its direction and distance are what a model learns to predict.</figcaption></figure>
+  <p class="lede">To learn where a sound comes from, a model needs recordings with known answers. This pipeline makes them by playing ordinary recordings in simulated rooms.</p>
+  <figure><canvas class="pic" data-k="4" role="img" aria-label="Floor plans of the 50 simulated rooms, each with microphones and four talker positions."></canvas><figcaption>Floor plans of the 50 simulated rooms, to scale. Each line runs from the microphones to a talker. Its direction and distance are the answers a model learns to predict.</figcaption></figure>
   <div class="more one">
-    <div class="notes"><p>35 rooms are for training, 6 for validation and 9 for testing. A model is always tested on rooms it hasn't heard.</p><p>Measured echo ran 0.165 seconds longer than each room was designed for, so the labels use the measured value.</p><p>Making 200 clips took 30.5 seconds on a laptop, and all of them passed the quality checks.</p><p><a class="code" href="https://github.com/zhu-bolin/audio-data-pipeline" target="_blank" rel="noopener">Code on GitHub</a></p></div>
+    <div class="notes"><p>35 rooms are for training, 6 for validation and 9 for testing. A model is always tested on rooms it hasn't heard.</p><p>On average, the echo lasted 0.165 seconds longer than the room was designed for, so the answers use the measured value.</p><p>Making 200 clips took 30.5 seconds on a laptop, and all of them passed the quality checks.</p><p><a class="code" href="https://github.com/zhu-bolin/audio-data-pipeline" target="_blank" rel="noopener">Code on GitHub</a></p></div>
   </div>
 </article>
 
@@ -138,12 +140,12 @@
   <h1 tabindex="-1">Roblox Games</h1>
   <p class="lede">Three live Roblox games, <span class="nb">co-owned</span> and built by a <span class="nb">two-person</span> team.</p>
   <div class="games">
-    <a href="https://www.roblox.com/games/74494359827325/Defend-your-car-from-baddies" target="_blank" rel="noopener"><img src="game-car.jpg?v=7" width="1024" height="576" loading="lazy" alt="A driver panics in a blue convertible as a wave of baddies closes in"><b>Defend Your Car From Baddies</b><span>Tower defense, 433K+ visits</span></a>
-    <a href="https://www.roblox.com/games/130374204723374/Sell-Apple-Juice" target="_blank" rel="noopener"><img src="game-apple.jpg?v=7" width="1024" height="576" loading="lazy" alt="A player picks rainbow apples in an orchard of golden, crystal and blue trees"><b>Sell Apple Juice</b><span>Tycoon, 12.9K+ visits</span></a>
-    <a href="https://www.roblox.com/games/133148147727333/Build-a-Pirate-Fleet" target="_blank" rel="noopener"><img src="game-pirate.jpg?v=7" width="1024" height="576" loading="lazy" alt="A pirate fires a cannon at a tall ship across bright blue water"><b>Build a Pirate Fleet</b><span>Action RPG, new since September 2026</span></a>
+    <a href="https://www.roblox.com/games/74494359827325/Defend-your-car-from-baddies" target="_blank" rel="noopener"><img src="game-car.jpg?v=8" width="1024" height="576" loading="lazy" alt="A driver panics in a blue convertible as a wave of baddies closes in"><b>Defend Your Car From Baddies</b><span>Tower defense, 433K+ visits</span></a>
+    <a href="https://www.roblox.com/games/130374204723374/Sell-Apple-Juice" target="_blank" rel="noopener"><img src="game-apple.jpg?v=8" width="1024" height="576" loading="lazy" alt="A player picks rainbow apples in an orchard of golden, crystal and blue trees"><b>Sell Apple Juice</b><span>Tycoon, 12.9K+ visits</span></a>
+    <a href="https://www.roblox.com/games/133148147727333/Build-a-Pirate-Fleet" target="_blank" rel="noopener"><img src="game-pirate.jpg?v=8" width="1024" height="576" loading="lazy" alt="A pirate fires a cannon at a tall ship across bright blue water"><b>Build a Pirate Fleet</b><span>Action RPG, new since September 2026</span></a>
   </div>
   <div class="more one">
-    <div class="notes"><p>Defend Your Car and Sell Apple Juice have 440K+ visits together, a 96% positive rating and a community of 46.7K+ members. At peak, more than 500 people were playing at once.</p><p>For those two I built the server-side farming, production, economy and saving systems in Luau, along with plot ownership, building placement, offline earnings, shops and leaderboards.</p><p>We chose updates using retention, session length and purchase data.</p></div>
+    <div class="notes"><p>Defend Your Car and Sell Apple Juice have 440K+ visits together, a 96% positive rating and a community of 46K+ members. At peak, more than 500 people were playing at once.</p><p>For those two I built the server-side farming, production, economy and saving systems in Luau, Roblox's programming language, along with plot ownership, building placement, offline earnings, shops and leaderboards.</p><p>We chose updates using retention, session length and purchase data.</p></div>
   </div>
 </article>
 
