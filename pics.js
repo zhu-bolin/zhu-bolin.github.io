@@ -9,7 +9,7 @@ class Pics {
   }
   size() {
     const d = Math.min(2, devicePixelRatio || 1), W = this.cv.clientWidth, H = this.cv.clientHeight; if (!W || !H || (W === this.W && H === this.H)) return;
-    if (this.W) this.slow = 0.5; this.W = W; this.H = H; this.d = d; for (const c of [this.cv, ...this.layers]) { c.width = W * d; c.height = H * d; } this.drawn = 0; this.wake();
+    if (this.W && this.drawn >= this.D.n) this.slow = 0.5; this.W = W; this.H = H; this.d = d; for (const c of [this.cv, ...this.layers]) { c.width = W * d; c.height = H * d; } this.drawn = 0; this.wake();
   }
   show(k) { if (k === this.k) return; if (this.k === 5 && this.o.video) this.o.video.pause(); this.k = k; this.t0 = performance.now(); if (k === 5 && this.o.video && !this.calm.matches) this.o.video.play().catch(() => {}); this.wake(); }
   wake() { clearTimeout(this.later); if (!this.raf) this.raf = requestAnimationFrame((n) => this.tick(n)); }
@@ -71,7 +71,7 @@ class Pics {
       for (let l = 0; l < 2; l++) { g.strokeStyle = l ? this.o.hot : this.o.ink; g.beginPath(); for (let j = 0; j < 520; j++) { const v = Pics.orders[Math.floor((j + 0.5) / 520 * D.n)]; if ((j % 4 === 0) !== !!l) continue; const e = 1 - Math.pow(1 - Math.max(0, Math.min(1, (t - (j * 7 % 20) / 60) / 0.6)), 3), a = (v >> 13 & 1023) * 2, b = (v & 8191) * 2, ax = D.sell[a], ay = D.sell[a + 1]; if (e <= 0) continue; g.moveTo(x0 + ax * sx, y0 + ay * sy); g.lineTo(x0 + (ax + (D.cust[b] - ax) * e) * sx, y0 + (ay + (D.cust[b + 1] - ay) * e) * sy); } g.stroke(); }
       g.globalAlpha = 1;
     } else this.burst = false;
-    if (this.o.count) this.o.count(this.drawn); if (q === 1) this.slow = 0.5; return q < 1 ? 0 : -1;
+    if (this.o.count) this.o.count(this.drawn); if (q === 1) this.slow = 0.5; return q < 1 || this.burst ? 0 : -1;
   }
   /* The 50 simulated rooms, floor plans to scale: microphone in white, talkers in yellow */
   rooms(g, R, t) {

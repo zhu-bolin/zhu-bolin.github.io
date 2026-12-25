@@ -25,7 +25,7 @@ canvas{display:block;width:100%}
 /* Opening and page changes: a yellow screen that closes into a point */
 #veil{display:none;position:fixed;inset:0;z-index:10;overflow:hidden;background:var(--hot);color:var(--blue)}.opening #veil,#veil.go{display:block}
 #big{position:absolute;margin:0;font-weight:700;line-height:.98;letter-spacing:-.045em;white-space:nowrap;transform-origin:0 0;opacity:0;clip-path:inset(-12% -10% 0 -10%)}#big span{display:inline-block}
-.opening{overflow:hidden}.opening .col>p,.opening .rows a,.opening .hero>.links,.opening .cap{clip-path:inset(0 100% 0 0)}
+.opening .col>p,.opening .rows a,.opening .hero>.links,.opening .cap{clip-path:inset(0 100% 0 0)}
 
 /* Lower sections */
 .sec{background:#fff;color:var(--navy);--line:rgba(23,66,201,.28);padding:clamp(40px,5vw,72px) var(--g);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 48px}
