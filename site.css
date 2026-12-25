@@ -31,9 +31,10 @@ canvas{display:block;width:100%}
 .sec{background:#fff;color:var(--navy);--line:rgba(23,66,201,.28);padding:clamp(40px,5vw,72px) var(--g);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 48px}
 .sec+.sec{padding-top:0}.sec h2{color:var(--blue);font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.02em}.sec>div{max-width:760px;display:grid;gap:10px}
 .item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px}.item+.item{margin-top:26px}.item h3{font-size:20px;line-height:1.35;font-weight:600;letter-spacing:-.01em}.item p{grid-column:1/-1}
+.sec dl{margin:0;display:grid;gap:10px}.sec dl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 20px}.sec dt{font-weight:600}.sec dd{margin:0}
 .end{background:var(--hot);color:#0d2a94;padding:clamp(40px,6vw,84px) var(--g) clamp(28px,4vw,48px)}.end :focus-visible{outline-color:#0d2a94}
 .mail{display:inline-block;font-size:clamp(25px,6.6vw,100px);line-height:1.05;font-weight:700;letter-spacing:-.04em;margin-left:-.03em}.mail:hover{text-decoration-thickness:.05em}.end .links{margin-top:clamp(20px,3vw,40px)}
-@media(max-width:820px){.sec{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.item{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.sec{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.item{grid-template-columns:minmax(0,1fr)}.sec dl{gap:16px}.sec dl div{grid-template-columns:minmax(0,1fr);gap:0}}
 
 /* Project pages */
 #project{padding:18px var(--g) 0;min-height:100svh}

@@ -16,12 +16,13 @@ let on = REST, home = null, back = 0, games = null;
 const art = () => games || (games = ['car', 'apple', 'pirate'].map((n) => { const i = new Image(); i.src = 'game-' + n + '.jpg?v=8'; return i; }));
 const show = (k) => { on = k; rows.forEach((a, i) => a.classList.toggle('on', i === k)); $('cap').textContent = CAPS[k]; if (k === 5) art(); if (home) home.show(k); };
 const wide = matchMedia('(min-width:901px)');
-const box = (W, H, k) => !wide.matches ? { x: 20, y: 4, w: W - 40, h: H - 8 } : k === 6 ? { x: Math.max(560, W * 0.38), y: 26, w: W - Math.max(560, W * 0.38) - 20, h: H - (W < 1360 ? 116 : 96) } : { x: Math.max(570, W * (W < 1600 ? 0.44 : 0.4)), y: 44, w: W - Math.max(570, W * (W < 1600 ? 0.44 : 0.4)) - Math.min(52, W * 0.034), h: H - 140 };
+const box = (W, H, k) => !wide.matches ? { x: 20, y: 4, w: W - 40, h: H - 8 } : k === 6 ? { x: Math.max(560, W * 0.38), y: 26, w: W - Math.max(560, W * 0.38) - 20, h: H - (W < 1430 ? 116 : 96) } : { x: Math.max(570, W * (W < 1600 ? 0.44 : 0.4)), y: 44, w: W - Math.max(570, W * (W < 1600 ? 0.44 : 0.4)) - Math.min(52, W * 0.034), h: H - 140 };
 if (matchMedia('(hover: hover)').matches) {
   rows.forEach((a, i) => a.addEventListener('pointerenter', () => { clearTimeout(back); show(i); }));
   $('work').addEventListener('pointerleave', () => { back = setTimeout(show, 900, REST); });
 }
 rows.forEach((a, i) => a.addEventListener('focus', () => { if (a.matches(':focus-visible')) { clearTimeout(back); show(i); } }));
+$('work').addEventListener('focusout', (e) => { if (!$('work').contains(e.relatedTarget) && !$('work').matches(':hover')) back = setTimeout(show, 200, REST); });
 show(REST);
 
 /* The opening: the name fills a yellow screen, the yellow closes into São Paulo, and the deliveries fly out from there */
@@ -56,15 +57,15 @@ async function change() {
 }
 
 /* Project pages */
-let ready = false; const made = new Map();
+let ready = false, homeY = null; const made = new Map();
 function go(first) {
-  const hash = location.hash.slice(1), k = ids.indexOf(hash), was = !$('project').hidden;
-  $('home').hidden = k >= 0; $('project').hidden = k < 0; arts.forEach((a, i) => { a.hidden = i !== k; }); document.title = k < 0 ? 'Bolin Zhu' : names[k] + ', Bolin Zhu';
+  const hash = location.hash.slice(1), k = ids.indexOf(hash), was = !$('project').hidden; if (k >= 0 && !was && !first) homeY = scrollY;
+  $('home').hidden = k >= 0; $('project').hidden = k < 0; arts.forEach((a, i) => { a.hidden = i !== k; }); document.title = k < 0 ? 'Bolin Zhu, Data Science and Machine Learning' : names[k] + ', Bolin Zhu';
   if (k >= 0) {
     const j = (k + 1) % ids.length; $('next').href = '#' + ids[j]; $('next').lastElementChild.textContent = names[j];
     scrollTo({ top: 0, behavior: 'instant' }); if (!first) arts[k].querySelector('h1').focus({ preventScroll: true });
     if (ready) for (const c of arts[k].querySelectorAll('.pic')) { let p = made.get(c); if (!p) { p = new Pics(c, { ...look, align: 0.5, box: (W, H) => ({ x: 0, y: 0, w: W, h: H }) }); p.slow = 2.5; made.set(c, p); } p.k = -1; p.show(+c.dataset.k); }
-  } else if (was) { if (hash && $(hash)) $(hash).scrollIntoView(); else scrollTo({ top: 0, behavior: 'instant' }); show(REST); }
+  } else if (was) { if (hash && $(hash)) $(hash).scrollIntoView(); else scrollTo({ top: homeY ?? (wide.matches ? 0 : $('list').getBoundingClientRect().top + scrollY - 16), behavior: 'instant' }); show(REST); }
   if (k < 0 && ready && !home) { home = new Pics($('pic'), { ...look, box, count: (n) => { if (on === REST && home) $('cap').textContent = CAPS[REST].replace('95,989', n.toLocaleString('en-US')); } }); Object.defineProperty(home.o, 'games', { get: () => games }); if (root.classList.contains('opening')) open(); else home.show(on); }
 }
 addEventListener('hashchange', change); addEventListener('popstate', () => { if (!from) go(false); });

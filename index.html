@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Bolin Zhu</title>
+<title>Bolin Zhu, Data Science and Machine Learning</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Bolin Zhu builds data pipelines and tests machine learning models. Projects, experience and resume.">
 <meta name="theme-color" content="#1742c9">
@@ -11,16 +11,21 @@
 <meta property="og:description" content="Data science and machine learning. Projects, experience and resume.">
 <meta property="og:url" content="https://zhu-bolin.github.io/">
 <meta property="og:image" content="https://zhu-bolin.github.io/preview.png?v=5">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Bolin Zhu, data science and machine learning, beside a map of Brazil made of dots">
 <link rel="canonical" href="https://zhu-bolin.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Bolin Zhu","email":"mailto:bolinzhu701@gmail.com","jobTitle":"Data science and machine learning","alumniOf":["Illinois Institute of Technology"],"sameAs":["https://github.com/zhu-bolin","https://www.linkedin.com/in/bolin-zhu"]}</script>
-<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
+<link rel="apple-touch-icon" href="touch-icon.png">
 <link rel="preload" href="schibsted.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=8">
+<link rel="stylesheet" href="site.css?v=9">
 <script>if(location.hash.length<2&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("opening");setTimeout(()=>document.documentElement.classList.remove("opening"),5000)}</script>
-<script src="data.js?v=8" defer></script>
-<script src="pics.js?v=8" defer></script>
-<script src="site.js?v=8" defer></script>
+<script src="data.js?v=9" defer></script>
+<script src="pics.js?v=9" defer></script>
+<script src="site.js?v=9" defer></script>
+<noscript><style>#project[hidden],#project article[hidden]{display:block!important}#pic,.cap,#project canvas,#scatter,.bar,.next{display:none!important}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
@@ -52,7 +57,7 @@
     <div class="item"><h3>Game Systems Developer and <span class="nb">Co-Owner</span></h3><span>May 2025 – Jul 2026</span>
       <p>Run From Baddies and GOAT GAMES. <span class="nb">Co-developed</span> live Roblox games with more than 440,000 visits. Built the server-side systems for player data and leaderboards, and used retention data to decide what to update next.</p></div>
     <div class="item"><h3>Software Team Lead</h3><span>May – Jul 2026</span>
-      <p>First Response Emergency System, Illinois Tech. Led seven developers across server, web and hardware work, presented progress every week and drafted the team's technical paper.</p></div>
+      <p>First Response Emergency System, a team project at Illinois Tech. Led seven developers across server, web and hardware work, presented progress every week and drafted the team's technical paper.</p></div>
   </div>
 </section>
 <section class="sec">
@@ -65,9 +70,13 @@
 <section class="sec">
   <h2>Skills</h2>
   <div>
-    <p>Python, SQL, R, JavaScript, Java and Luau.</p>
-    <p>PyTorch, Hugging Face, scikit-learn, DSPy, TensorFlow and Spark MLlib for models.</p>
-    <p>PostgreSQL, SQL Server, Spark, AWS (EMR, S3), Power BI and pandas for data.</p>
+    <dl>
+      <div><dt>Languages</dt><dd>Python, SQL, R, JavaScript, Java, Luau</dd></div>
+      <div><dt>Models</dt><dd>PyTorch, Hugging Face, scikit-learn, TensorFlow, Spark MLlib</dd></div>
+      <div><dt>LLMs</dt><dd>DSPy, OpenAI API, Ollama, MCP, Claude Code, prompt optimization</dd></div>
+      <div><dt>Data</dt><dd>PostgreSQL, SQL Server, DuckDB, Spark, AWS (EMR, S3), Power BI, pandas</dd></div>
+      <div><dt>Tools</dt><dd>Git, GitHub Actions, Linux, pytest</dd></div>
+    </dl>
   </div>
 </section>
 <footer class="end">
@@ -92,10 +101,10 @@
 
 <article id="p-fraud-uncertainty" hidden>
   <h1 tabindex="-1">Fraud Uncertainty</h1>
-  <p class="lede">Conformal prediction is a way to guarantee that a model's answer includes the truth, here 95% of the time. For fraud cases, the standard method did that only 14% of the time. Calibrating fraud separately brought it back to 95%.</p>
+  <p class="lede">Conformal prediction is a way to guarantee that a model's answer includes the truth, here 95% of the time. For fraud cases, the standard method did that only 14% of the time. Calibrating fraud separately brought it up to 95%.</p>
   <figure><canvas class="pic square" data-k="1" role="img" aria-label="Of 100 fraud cases, the standard method's answer includes the truth for 14. With fraud calibrated separately, it does for 95."></canvas><figcaption>Each square is 1 of 100 fraud cases. It is filled in if the model's answer included the truth.</figcaption></figure>
   <div class="more one">
-    <div class="notes"><p>The data is 1.85 million simulated card transactions, about 0.5% of them fraud. Across all transactions both methods reach 95%, so the problem stays hidden unless you look at fraud alone.</p><p>I wrote the method from scratch and checked it against MAPIE, an open-source library. They agreed on more than 99.99% of predictions.</p><p>An answer can be legitimate, fraud, or both when the model is unsure. Those go to a person for review: about 4% of transactions at a 99% guarantee, the practical setting here.</p><p><a class="code" href="https://github.com/zhu-bolin/conformal-fraud-detection" target="_blank" rel="noopener">Code on GitHub</a></p></div>
+    <div class="notes"><p>The data is 1.85 million simulated card transactions, about 0.5% of them fraud. Across all transactions both methods reach 95%, so the problem stays hidden unless you look at fraud alone.</p><p>I wrote the method from scratch and checked it against MAPIE, an open-source library. They agreed on more than 99.99% of predictions.</p><p>On transactions from a later period, it still covered 93% of fraud.</p><p>A 99% guarantee is the practical setting here. The model then answers "could be either" for about 4% of transactions, and those go to a person for review.</p><p><a class="code" href="https://github.com/zhu-bolin/conformal-fraud-detection" target="_blank" rel="noopener">Code on GitHub</a></p></div>
   </div>
 </article>
 
