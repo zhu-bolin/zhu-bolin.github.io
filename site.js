@@ -1,21 +1,22 @@
 {
 const $ = (id) => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)');
 const rows = [...$('work').children], ids = rows.map((a) => a.hash.slice(1)), arts = ids.map((id) => $('p-' + id)), names = arts.map((a) => a.querySelector('h1').textContent);
-const look = { ink: '#ffffff', hot: '#ffd21a', font: 'Schibsted, sans-serif' };
+const look = { ground: '#1742c9', ink: '#ffffff', hot: '#ffd21a', font: 'Schibsted, sans-serif' };
 
-/* Home: resting on the deliveries, showing another project's picture while its row is pointed at */
-const REST = 3, CAPS = [
-  'The same 339 sentences at real speed. The LLM needs about three minutes.',
-  'Out of 100 fraud cases, the standard method covers 14 (yellow). Calibrating by class covers 95.',
-  'Late shipments, counted by two different reports.',
-  $('cap').textContent,
-  'The 50 simulated rooms, to scale. Yellow marks each talker.',
-  'Build a Pirate Fleet, the newest of the three games.'];
-let on = REST, home = null, back = 0; const video = document.createElement('video'), still = new Image();
-video.muted = video.loop = video.playsInline = true; video.preload = 'none';
-const show = (k) => { on = k; rows.forEach((a, i) => a.classList.toggle('on', i === k)); $('cap').textContent = CAPS[k]; if (k === 5 && !video.src) { video.src = 'game-pirate.mp4'; still.src = 'game-pirate.jpg'; } if (home) home.show(k); };
+/* Home: the map at rest, and a project's own picture while its row is pointed at */
+const REST = 6, CAPS = [
+  'The same 339 sentences at real speed. Crosses are wrong answers: 15 for mine, 30 for the LLM.',
+  'How many of 100 fraud cases each method covers. The target is 95.',
+  'Three ways to count late orders in the same data. Yellow is what each extra rule adds.',
+  '100 orders, matched to the real averages. The 7 in yellow came late.',
+  'The 50 simulated rooms, to scale. Each line is a label: the direction and distance to a talker.',
+  'Three live games, made by two of us.',
+  $('cap').textContent];
+let on = REST, home = null, back = 0, games = null;
+const art = () => games || (games = ['car', 'apple', 'pirate'].map((n) => { const i = new Image(); i.src = 'game-' + n + '.jpg?v=7'; return i; }));
+const show = (k) => { on = k; rows.forEach((a, i) => a.classList.toggle('on', i === k)); $('cap').textContent = CAPS[k]; if (k === 5) art(); if (home) home.show(k); };
 const wide = matchMedia('(min-width:901px)');
-const box = (W, H, k) => !wide.matches ? { x: 20, y: 4, w: W - 40, h: H - 8 } : k === 3 ? { x: W * 0.36, y: -H * 0.035, w: W * 0.62, h: H * 0.985 } : { x: Math.max(570, W * (W < 1600 ? 0.44 : 0.4)), y: 44, w: W - Math.max(570, W * (W < 1600 ? 0.44 : 0.4)) - Math.min(52, W * 0.034), h: H - 140 };
+const box = (W, H, k) => !wide.matches ? { x: 20, y: 4, w: W - 40, h: H - 8 } : k === 6 ? { x: W * 0.36, y: -H * 0.035, w: W * 0.62, h: H * 0.985 } : { x: Math.max(570, W * (W < 1600 ? 0.44 : 0.4)), y: 44, w: W - Math.max(570, W * (W < 1600 ? 0.44 : 0.4)) - Math.min(52, W * 0.034), h: H - 140 };
 if (matchMedia('(hover: hover)').matches) {
   rows.forEach((a, i) => a.addEventListener('pointerenter', () => { clearTimeout(back); show(i); }));
   $('work').addEventListener('pointerleave', () => { back = setTimeout(show, 900, REST); });
@@ -62,9 +63,9 @@ function go(first) {
   if (k >= 0) {
     const j = (k + 1) % ids.length; $('next').href = '#' + ids[j]; $('next').lastElementChild.textContent = names[j];
     scrollTo({ top: 0, behavior: 'instant' }); if (!first) arts[k].querySelector('h1').focus({ preventScroll: true });
-    const c = arts[k].querySelector('.pic'); if (ready && c) { let p = made.get(c); if (!p) { p = new Pics(c, { ...look, align: 0.5, box: (W, H) => ({ x: 0, y: 0, w: W, h: H }) }); p.slow = 2.5; made.set(c, p); } p.k = -1; p.show(+c.dataset.k); }
+    if (ready) for (const c of arts[k].querySelectorAll('.pic')) { let p = made.get(c); if (!p) { p = new Pics(c, { ...look, align: 0.5, box: (W, H) => ({ x: 0, y: 0, w: W, h: H }) }); p.slow = 2.5; made.set(c, p); } p.k = -1; p.show(+c.dataset.k); }
   } else if (was) { if (hash && $(hash)) $(hash).scrollIntoView(); else scrollTo({ top: 0, behavior: 'instant' }); show(REST); }
-  if (k < 0 && ready && !home) { home = new Pics($('pic'), { ...look, box, video, still, count: (n) => { if (on === REST && home) $('cap').textContent = CAPS[REST].replace('95,989', n.toLocaleString('en-US')); } }); if (root.classList.contains('opening')) open(); else home.show(on); }
+  if (k < 0 && ready && !home) { home = new Pics($('pic'), { ...look, box, count: (n) => { if (on === REST && home) $('cap').textContent = CAPS[REST].replace('95,989', n.toLocaleString('en-US')); } }); Object.defineProperty(home.o, 'games', { get: () => games }); if (root.classList.contains('opening')) open(); else home.show(on); }
 }
 addEventListener('hashchange', change); addEventListener('popstate', () => { if (!from) go(false); });
 document.addEventListener('click', (e) => {
@@ -72,15 +73,6 @@ document.addEventListener('click', (e) => {
   from = e.clientX || e.clientY ? [e.clientX, e.clientY] : [r.left + r.width / 2, r.top + r.height / 2]; if (busy) { e.preventDefault(); from = null; return; }
   if (!id) { e.preventDefault(); try { history.pushState(null, '', location.pathname + location.search); change(); } catch { location.hash = ''; } }
 });
-
-/* The gameplay clip plays only while it is on screen */
-const clip = $('clip'), button = $('clipbtn'); let hold = calm.matches, near = false;
-const roll = () => {
-  button.textContent = hold ? 'Play' : 'Pause'; button.setAttribute('aria-label', (hold ? 'Play' : 'Pause') + ' the gameplay clip');
-  if (hold || !near) clip.pause(); else clip.play().catch((e) => { if (e.name === 'NotAllowedError') { hold = true; roll(); } });
-};
-button.addEventListener('click', () => { hold = !hold; roll(); });
-new IntersectionObserver((e) => { near = e[e.length - 1].isIntersecting; roll(); }, { threshold: 0.2 }).observe(clip);
 
 /* Accuracy against time per sentence */
 const sc = $('scatter');
@@ -95,5 +87,5 @@ new ResizeObserver(() => {
   sc.innerHTML = s;
 }).observe(sc);
 
-go(true); const start = () => { if (!ready) { ready = true; go(true); } }; document.fonts.load('700 40px Schibsted').then(start, start); setTimeout(start, 1500);
+go(true); const start = () => { if (!ready) { ready = true; go(true); } }; document.fonts.load('700 40px Schibsted').then(start, start); setTimeout(start, 1500); setTimeout(art, 4000);
 }
