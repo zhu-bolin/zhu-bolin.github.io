@@ -8,4 +8,4 @@ Plain HTML, CSS and JavaScript, with no frameworks. The pictures are drawn in th
 
 - Order data: [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), CC BY-NC-SA 4.0
 - State borders: [Natural Earth](https://www.naturalearthdata.com/), public domain
-- Font: [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk), SIL Open Font License 1.1 (`OFL.txt`)
+- Font: [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk), SIL Open Font License 1.1 (`schibsted-ofl.txt`)
