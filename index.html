@@ -141,7 +141,7 @@
   <p class="lede">To learn where a sound comes from, a model needs recordings with known answers. This pipeline makes them by playing ordinary recordings in simulated rooms.</p>
   <figure><canvas class="pic" data-k="4" role="img" aria-label="Floor plans of the 50 simulated rooms, each with microphones and four talker positions."></canvas><figcaption>Floor plans of the 50 simulated rooms, to scale. Each line runs from the microphones to a talker. Its direction and distance are the answers a model learns to predict.</figcaption></figure>
   <div class="more one">
-    <div class="notes"><p>35 rooms are for training, 6 for validation and 9 for testing. A model is always tested on rooms it hasn't heard.</p><p>On average, the echo lasted 0.165 seconds longer than the room was designed for, so the answers use the measured value.</p><p>Making 200 clips took 30.5 seconds on a laptop, and all of them passed the quality checks.</p><p><a class="code" href="https://github.com/zhu-bolin/audio-data-pipeline" target="_blank" rel="noopener">Code on GitHub</a></p></div>
+    <div class="notes"><p>35 rooms are for training, 6 for validation and 9 for testing. A model is always tested on rooms it hasn't heard.</p><p>On average, the measured echo was off from the design by 0.165 seconds (mean absolute error). It ran longer in 42 of the 50 rooms and shorter in 8, so the answers use the measured value.</p><p>Making 200 clips took 30.5 seconds on a laptop, and all of them passed the quality checks.</p><p><a class="code" href="https://github.com/zhu-bolin/audio-data-pipeline" target="_blank" rel="noopener">Code on GitHub</a></p></div>
   </div>
 </article>
 
